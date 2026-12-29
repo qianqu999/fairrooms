@@ -1,0 +1,6 @@
+import {
+  "qianqu999/fairrooms",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
