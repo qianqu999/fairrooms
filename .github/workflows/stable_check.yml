@@ -1,0 +1,35 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  moonbit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install stable MoonBit
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - name: Versions
+        run: moon version --all
+      - name: Check, build and test
+        run: |
+          for target in wasm-gc js wasm; do
+            moon check --target "$target" --deny-warn
+            moon build --target "$target" --release
+            moon test --target "$target"
+          done
+      - name: Check formatting and public interfaces
+        run: |
+          moon info
+          moon fmt
+          git diff --exit-code -- '*.mbt' '*.mbti' moon.mod moon.pkg
