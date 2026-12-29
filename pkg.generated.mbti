@@ -19,6 +19,8 @@ pub fn diagnose(Array[Array[Int32]], Int32, bounds? : Bounds) -> Conflict? raise
 
 pub fn envelope(Array[Array[Int32]], Int32, Bounds?) -> Result[Envelope, Conflict] raise InputError
 
+pub fn ranges(Array[Array[Int32]], Int32, bounds? : Bounds) -> Result[Array[PriceRange], Conflict] raise InputError
+
 pub fn settle(Array[Array[Int32]], Int32, bounds? : Bounds) -> Result[Settlement, Conflict] raise InputError
 
 pub fn solve(Array[Array[Int32]], Int32, bounds? : Bounds) -> Result[Plan, Conflict] raise InputError
@@ -74,6 +76,18 @@ pub struct Plan {
   utilities : Array[Int32]
   scale : Int32
   welfare : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct PriceRange {
+  low : Ratio
+  high : Ratio
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Ratio {
+  numerator : Int32
+  denominator : Int32
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)
