@@ -13,6 +13,8 @@ pub const MAX_ROOMS : Int32 = 64
 
 pub fn assign(Array[Array[Int32]]) -> Assignment raise InputError
 
+pub fn audit(Array[Array[Int32]], Int32, Array[Int32], Array[Int32], scale? : Int32, bounds? : Bounds) -> Audit raise InputError
+
 pub fn diagnose(Array[Array[Int32]], Int32, bounds? : Bounds) -> Conflict? raise InputError
 
 pub fn envelope(Array[Array[Int32]], Int32, Bounds?) -> Result[Envelope, Conflict] raise InputError
@@ -30,6 +32,16 @@ pub(all) suberror InputError {
 pub struct Assignment {
   room_of : Array[Int32]
   welfare : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Audit {
+  valid : Bool
+  difference : Int32
+  utilities : Array[Int32]
+  out_of_bounds : Array[Int32]
+  max_gain : Int32
+  swaps : Array[Swap]
 }
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
@@ -60,6 +72,13 @@ pub struct Plan {
   utilities : Array[Int32]
   scale : Int32
   welfare : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Swap {
+  person : Int32
+  room : Int32
+  gain : Int32
 }
 
 // Type aliases
