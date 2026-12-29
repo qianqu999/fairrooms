@@ -19,6 +19,8 @@ pub fn diagnose(Array[Array[Int32]], Int32, bounds? : Bounds) -> Conflict? raise
 
 pub fn envelope(Array[Array[Int32]], Int32, Bounds?) -> Result[Envelope, Conflict] raise InputError
 
+pub fn settle(Array[Array[Int32]], Int32, bounds? : Bounds) -> Result[Settlement, Conflict] raise InputError
+
 pub fn solve(Array[Array[Int32]], Int32, bounds? : Bounds) -> Result[Plan, Conflict] raise InputError
 
 // Errors
@@ -72,6 +74,14 @@ pub struct Plan {
   utilities : Array[Int32]
   scale : Int32
   welfare : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Settlement {
+  room_of : Array[Int32]
+  prices : Array[Int32]
+  audit : Audit
+  complete : Bool
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)
